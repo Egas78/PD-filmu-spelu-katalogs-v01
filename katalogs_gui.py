@@ -2,6 +2,7 @@
 from tkinter import *
 from tkinter import messagebox
 
+
 katalogs = [
     {"nosaukums": "Interstellar", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 9, "statuss": "Pabeigts"},
     {"nosaukums": "The Witcher 3", "tips": "Spēle", "zanrs": "RPG", "vertejums": 10, "statuss": "Pabeigts"},
@@ -14,6 +15,28 @@ def atjaunot_sarakstu():
     for i, ieraksts in enumerate(katalogs):
         teksts = (f"{i + 1} - {ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10 - {ieraksts['statuss']} - {ieraksts['zanrs']}")
         saraksta_logs.insert(END, teksts)   
+
+def filtret_sarakstu():
+    izvele = filtrs_var.get()
+    if izvele == "Rādīt visus":
+        atjaunot_sarakstu()
+        return
+
+    atrastie = []
+    for ieraksts in katalogs:
+        if izvele == "Rādīt tikai 'Plānots'" and ieraksts["statuss"] == "Plānots":
+            atrastie.append(ieraksts)
+        elif izvele == "Rādīt tikai 'Pabeigts'" and ieraksts["statuss"] == "Pabeigts":
+            atrastie.append(ieraksts)
+
+    if len(atrastie) == 0:
+        messagebox.showinfo("Nav rezultātu", "Nekas netika atrasts!")
+        return
+
+    saraksta_logs.delete(0, END)
+    for i, ieraksts in enumerate(atrastie):
+        teksts = f"{i + 1} - {ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10 - {ieraksts['statuss']} - {ieraksts['zanrs']}"
+        saraksta_logs.insert(END, teksts)
 
 def pievienot_ierakstu():
     n = ievade_nosaukums.get().strip()
@@ -77,7 +100,7 @@ def dzest_izveleto():
 
 logs = Tk()
 logs.title("Filmu un spēļu katalogs v0.1")
-logs.geometry("450x500")
+logs.geometry("450x580")
 logs.config(bg="#ffcccc")
 #button/label/listbox/
 virsrakts = Label(logs,
@@ -126,7 +149,7 @@ statuss = Label(logs,
                 fg="white",
                 font=("Arial", 16, "bold"))
 statuss.grid(row=6, column=0, sticky="w", padx=10)
-
+#Pogas
 dzest=Button(logs,
              text="Dzēst izvēlēto",
              command=dzest_izveleto)
@@ -137,6 +160,16 @@ pievienot=Button(logs,
     command=pievienot_ierakstu)
 pievienot.grid(row=7, column=0, columnspan=2, pady=10)
 
+filtret_poga = Button(logs, text="Filtrēt", command=filtret_sarakstu, bg="#81b3ff")
+filtret_poga.grid(row=8, column=1, padx=10, pady=10)
+
+filtrs_var = StringVar()
+filtrs_var.set("Rādīt visus")
+filtrs = OptionMenu(logs, filtrs_var,
+                    "Rādīt visus",
+                    "Rādīt tikai 'Plānots'", 
+                    "Rādīt tikai 'Pabeigts'")
+filtrs.grid(row=8, column=0, padx=10, pady=10)
 
 
 ievade_nosaukums = Entry(logs)
@@ -205,6 +238,8 @@ vertejums["bg"] = krasa
 statuss["bg"] = krasa
 pievienot["bg"] = btn_krasa
 dzest["bg"] = btn_krasa
+
+
 
 ievade_tips["bg"] = krasa
 ievade_tips2["bg"] = krasa
