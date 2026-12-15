@@ -10,6 +10,31 @@ katalogs = [
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"}
 ]
 
+def izmainit_krasu():
+    jauna_krasa = krasa_var.get()
+    logs.config(bg=jauna_krasa)
+
+    if jauna_krasa == "#09003b":
+        teksta_krasa = "white"
+        aizkrasojums="#09003b"
+    else:   
+        teksta_krasa = "black"
+        aizkrasojums="#ffcccc"
+
+    for uzraksts in [virsrakts, nosaukums, tips, zanrs, vertejums, statuss]:
+        uzraksts.config(bg=jauna_krasa, fg=teksta_krasa)
+
+    # Mainām krāsu un iestatījumus VISIEM Radiobutton
+    for poga in [ievade_tips, ievade_tips2, ievade_statuss, ievade_statuss2, krasa_entry, krasa_entry2]:
+        poga.config(
+            bg=jauna_krasa,
+            fg=teksta_krasa,
+            selectcolor=aizkrasojums,
+            activebackground=jauna_krasa,
+            activeforeground=teksta_krasa
+        )
+
+
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, END)
     for i, ieraksts in enumerate(katalogs):
@@ -155,6 +180,23 @@ dzest=Button(logs,
              command=dzest_izveleto)
 dzest.grid(row=7, column=0)
 
+
+krasa_var = StringVar(value="#09003b")
+krasa_entry = Radiobutton(logs,
+                          text="Tumšā",
+                          variable=krasa_var,
+                          value="#09003b",
+                          command=izmainit_krasu)
+krasa_entry.grid(row=9, column=0, padx=10, pady=5)
+krasa_entry2 = Radiobutton(logs,
+                           text="Gaišā", 
+                           variable=krasa_var,
+                           value="#ffcccc",
+                           command=izmainit_krasu)
+krasa_entry2.grid(row=9, column=1, padx=10, pady=5)
+
+
+
 pievienot=Button(logs,
     text="Pievienot",
     command=pievienot_ierakstu)
@@ -248,7 +290,7 @@ ievade_statuss2["bg"] = krasa
 
 
 
-
+izmainit_krasu()
 atjaunot_sarakstu()
 logs.mainloop()
 
